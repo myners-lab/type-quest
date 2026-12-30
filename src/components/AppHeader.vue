@@ -14,10 +14,9 @@ const route = useRoute()
 const inSection = (to: string) => route.path === to || route.path.startsWith(`${to}/`)
 const { account, signIn } = useAccount()
 
-const status = computed(() => {
-  if (!account.value) return requireSignIn ? '请先登录' : '进度存在本机'
-  return SAVE_STATUS[syncState.value]
-})
+const status = computed(() => (account.value ? SAVE_STATUS[syncState.value] : SAVE_STATUS.local))
+// With guest play off there is no player to describe until someone signs in.
+const hasPlayer = computed(() => !!account.value || !requireSignIn)
 
 const sections = [
   { to: '/teaching', label: '教学' },
@@ -36,7 +35,7 @@ const sections = [
       <RouterLink v-for="s in sections" :key="s.to" :to="s.to" :class="{ active: inSection(s.to) }" :aria-current="inSection(s.to) ? 'page' : undefined">{{ s.label }}</RouterLink>
     </nav>
     <div class="header-side">
-      <div class="hud-resources">
+      <div v-if="hasPlayer" class="hud-resources">
         <div class="hud-resource" :title="`${totalStars} 星`">
           <svg class="star-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star" /></svg>
           <strong>{{ totalStars }}</strong>
@@ -56,6 +55,7 @@ const sections = [
       </RouterLink>
       <component
         :is="account ? RouterLink : 'div'"
+        v-if="hasPlayer"
         class="user-card"
         v-bind="account ? { to: '/settings' } : {}"
         :title="`${account ? account.name : '游客'} · Lv.${level.level} ${level.into} / ${level.need} 经验 · ${status}`"
@@ -94,12 +94,10 @@ const sections = [
 .header-side {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   gap: 0.4rem;
   flex: 1 1 100%;
   min-width: 0;
-}
-.header-side .hud-resources {
-  margin-left: auto;
 }
 /* Below the one-row desktop layout, brand and sections share the first row. */
 .app-header .primary-nav {

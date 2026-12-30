@@ -5,6 +5,11 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，
 项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [未发布]
+
+### 修复
+- 关闭访客模式后，未登录时页头不再显示「游客」和等级、星数
+
 ## [3.0.0] - 2026-12-01
 
 v3 是重写的新版本：从 Python 服务器加原生 JS 改为 Vite + Vue 3 + TypeScript 的网页应用，部署在 Amplify。v2 的成绩与设置不迁移。
