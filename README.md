@@ -35,4 +35,6 @@ npm run build        # 构建到 dist/
 
 ## 许可证
 
-MIT License。Archivo Black 字体采用 SIL Open Font License 1.1，见 `src/assets/fonts/ArchivoBlack-OFL.txt`。
+`AGPL-3.0-or-later`，全文见 [`LICENSE`](./LICENSE)。Copyright (c) 2025-2026 Myners Lab。Myners Lab 的名称和标志不在授权范围内。
+
+Archivo Black 字体采用 SIL Open Font License 1.1，见 `src/assets/fonts/ArchivoBlack-OFL.txt`。
